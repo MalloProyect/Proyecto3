@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buscador de Perfiles GitHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-shape shape-a"></div>
+    <div class="background-shape shape-b"></div>
+
+    <main class="app-container">
+      <header class="hero">
+        <div class="hero-topbar">
+          <p class="eyebrow">GitHub Explorer</p>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar tema">
+            Modo oscuro
+          </button>
+        </div>
+        <h1>Encuentra perfiles y repositorios en segundos</h1>
+        <p class="subtitle">
+          Escribe un usuario de GitHub y visualiza su perfil junto con sus repositorios
+          públicos más recientes.
+        </p>
+      </header>
+
+      <section class="search-panel" aria-label="Buscar usuario de GitHub">
+        <form id="searchForm" class="search-form">
+          <label for="usernameInput" class="visually-hidden">Nombre de usuario</label>
+          <input
+            id="usernameInput"
+            name="username"
+            type="text"
+            placeholder="Ejemplo: torvalds"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Buscar</button>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <article class="profile-card">
+          <img id="avatar" alt="Avatar del usuario" />
+          <div class="profile-meta">
+            <h2>
+              <span id="name">-</span>
+              <span id="username" class="muted"></span>
+            </h2>
+            <p id="bio" class="bio">Sin biografia.</p>
+            <div class="stats">
+              <div>
+                <span class="label">Repos</span>
+                <strong id="reposCount">0</strong>
+              </div>
+              <div>
+                <span class="label">Seguidores</span>
+                <strong id="followers">0</strong>
+              </div>
+              <div>
+                <span class="label">Siguiendo</span>
+                <strong id="following">0</strong>
+              </div>
+            </div>
+            <a id="profileLink" class="profile-link" href="#" target="_blank" rel="noreferrer">
+              Ver perfil en GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="repos-card">
+          <div class="repos-header">
+            <h3>Repositorios</h3>
+            <p id="repoSummary" class="repo-summary"></p>
+          </div>
+          <div class="filters" aria-label="Filtros de repositorios">
+            <label>
+              Min estrellas
+              <input id="minStars" type="number" min="0" value="0" />
+            </label>
+            <label>
+              Min forks
+              <input id="minForks" type="number" min="0" value="0" />
+            </label>
+            <label>
+              Lenguaje
+              <select id="languageFilter">
+                <option value="all">Todos</option>
+              </select>
+            </label>
+          </div>
+          <ul id="reposList"></ul>
+          <div class="pagination">
+            <button id="prevPage" type="button">Anterior</button>
+            <span id="pageInfo">Pagina 1 de 1</span>
+            <button id="nextPage" type="button">Siguiente</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
